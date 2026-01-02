@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Show/Hide & Toggle CSS Classes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .box {
+      background: #ffffff;
+      padding: 15px;
+      margin: 15px auto;
+      border-radius: 6px;
+      max-width: 600px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    .hidden {
+      display: none;
+    }
+    .highlight {
+      background-color: #d1f7c4;
+      color: #0a5d00;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Show / Hide Elements & Toggle CSS Classes</h1>
+
+  <div class="box">
+    <h3>1. Show and Hide Element</h3>
+    <p id="message">This message can be shown or hidden.</p>
+    <button onclick="hideText()">Hide</button>
+    <button onclick="showText()">Show</button>
+  </div>
+
+  <div class="box">
+    <h3>2. Toggle CSS Class</h3>
+    <p id="toggleText">Click the button to toggle highlight style.</p>
+    <button onclick="toggleClass()">Toggle Highlight</button>
+  </div>
+
+  <div class="box">
+    <h3>3. Toggle Visibility Using Class</h3>
+    <p id="toggleVisibility">This text visibility is toggled.</p>
+    <button onclick="toggleVisibility()">Toggle Show/Hide</button>
+  </div>
+
+  <script>
+  
+    function showText() {
+      document.getElementById("message").style.display = "block";
+    }
+
+    function hideText() {
+      document.getElementById("message").style.display = "none";
+    }
+
+    function toggleClass() {
+      document.getElementById("toggleText").classList.toggle("highlight");
+    }
+
+    function toggleVisibility() {
+      document.getElementById("toggleVisibility").classList.toggle("hidden");
+    }
+  </script>
+
+</body>
+</html>

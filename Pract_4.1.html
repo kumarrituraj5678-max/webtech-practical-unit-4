@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOM Manipulation Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .box {
+      background: #ffffff;
+      padding: 15px;
+      margin: 15px auto;
+      border-radius: 6px;
+      max-width: 600px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .highlight {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>DOM Manipulation in JavaScript</h1>
+
+  <div class="box">
+    <h3>1. getElementById()</h3>
+    <p id="textById">This text will change using getElementById()</p>
+    <button onclick="changeById()">Change Text</button>
+  </div>
+
+  <div class="box">
+    <h3>2. querySelector()</h3>
+    <p class="queryText">This text will change using querySelector()</p>
+    <button onclick="changeByQuery()">Change Text</button>
+  </div>
+
+  <div class="box">
+    <h3>3. innerHTML</h3>
+    <div id="htmlContent">Original Content</div>
+    <button onclick="changeHTML()">Change HTML</button>
+  </div>
+
+  <script>
+ 
+    function changeById() {
+      document.getElementById("textById").innerHTML =
+        "Text changed using <span class='highlight'>getElementById()</span>";
+    }
+
+    function changeByQuery() {
+      document.querySelector(".queryText").innerHTML =
+        "Text changed using <span class='highlight'>querySelector()</span>";
+    }
+
+    function changeHTML() {
+      document.getElementById("htmlContent").innerHTML =
+        "<h4>Updated Content</h4><p>This content was updated using <b>innerHTML</b>.</p>";
+    }
+  </script>
+
+</body>
+</html>
